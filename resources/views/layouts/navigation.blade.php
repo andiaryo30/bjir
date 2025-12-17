@@ -12,13 +12,51 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
+                    @if(Auth::check())
+                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                            {{ __('Dashboard') }}
+                        </x-nav-link>
+                    @else
+                        @if (Route::has('login'))
+                            <x-nav-link :href="route('login')" :active="request()->routeIs('login')">
+                                Login
+                            </x-nav-link>
+                        @endif
+                        @if (Route::has('register'))
+                            <x-nav-link :href="route('register')" :active="request()->routeIs('register')">
+                                Registrasi
+                            </x-nav-link>
+                        @endif
+                    @endif
+                    @if(Auth::check() && Auth::user()->hasRole('admin'))
+                        <x-nav-link :href="route('mahasiswa.index')" :active="request()->routeIs('mahasiswa.*')">
+                            Kelola Mahasiswa
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin-users.index')" :active="request()->routeIs('admin-users.*')">
+                            Kelola User Admin
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.skripsi.index')" :active="request()->routeIs('admin.skripsi.*')">
+                            Skripsi
+                        </x-nav-link>
+                    @endif
+                    @if(Auth::check() && Auth::user()->hasRole('mahasiswa'))
+                        <x-nav-link :href="route('skripsi.index')" :active="request()->routeIs('skripsi.*')">
+                            Upload Skripsi
+                        </x-nav-link>
+                        <x-nav-link :href="route('skripsi.referensi')" :active="request()->routeIs('skripsi.referensi')">
+                            Cari Referensi
+                        </x-nav-link>
+                    @endif
+                    @if(Auth::check() && Auth::user()->hasRole('staffperpus'))
+                        <x-nav-link :href="route('perpus.skripsi.index')" :active="request()->routeIs('perpus.skripsi.*')">
+                            Penyimpanan Skripsi
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
             <!-- Settings Dropdown -->
+            @auth
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
@@ -51,6 +89,7 @@
                     </x-slot>
                 </x-dropdown>
             </div>
+            @endauth
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
@@ -67,12 +106,50 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
+            @if(Auth::check())
+                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    {{ __('Dashboard') }}
+                </x-responsive-nav-link>
+            @else
+                @if (Route::has('login'))
+                    <x-responsive-nav-link :href="route('login')" :active="request()->routeIs('login')">
+                        Login
+                    </x-responsive-nav-link>
+                @endif
+                @if (Route::has('register'))
+                    <x-responsive-nav-link :href="route('register')" :active="request()->routeIs('register')">
+                        Registrasi
+                    </x-responsive-nav-link>
+                @endif
+            @endif
+            @if(Auth::check() && Auth::user()->hasRole('admin'))
+                <x-responsive-nav-link :href="route('mahasiswa.index')" :active="request()->routeIs('mahasiswa.*')">
+                    Kelola Mahasiswa
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin-users.index')" :active="request()->routeIs('admin-users.*')">
+                    Kelola User Admin
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.skripsi.index')" :active="request()->routeIs('admin.skripsi.*')">
+                    Skripsi
+                </x-responsive-nav-link>
+            @endif
+            @if(Auth::check() && Auth::user()->hasRole('mahasiswa'))
+                <x-responsive-nav-link :href="route('skripsi.index')" :active="request()->routeIs('skripsi.*')">
+                    Upload Skripsi
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('skripsi.referensi')" :active="request()->routeIs('skripsi.referensi')">
+                    Cari Referensi
+                </x-responsive-nav-link>
+            @endif
+            @if(Auth::check() && Auth::user()->hasRole('staffperpus'))
+                <x-responsive-nav-link :href="route('perpus.skripsi.index')" :active="request()->routeIs('perpus.skripsi.*')">
+                    Penyimpanan Skripsi
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
+        @auth
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="px-4">
                 <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
@@ -96,5 +173,6 @@
                 </form>
             </div>
         </div>
+        @endauth
     </div>
 </nav>

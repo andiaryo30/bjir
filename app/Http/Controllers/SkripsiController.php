@@ -12,18 +12,36 @@ class SkripsiController extends Controller
     // Halaman list skripsi mahasiswa (hanya skripsi miliknya)
     public function index()
     {
-        $skripsi = Skripsi::where('mahasiswa_id', auth()->user()->mahasiswa->id)->first();
+        $mahasiswa = auth()->user()->mahasiswa;
+
+        if (! $mahasiswa) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Akun ini belum terhubung ke data mahasiswa. Hubungi admin untuk melengkapi data.');
+        }
+
+        $skripsi = Skripsi::where('mahasiswa_id', $mahasiswa->id)->first();
 
         return view('skripsi.index', compact('skripsi'));
     }
 
     public function create()
     {
+        if (! auth()->user()->mahasiswa) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Akun ini belum terhubung ke data mahasiswa. Hubungi admin untuk melengkapi data.');
+        }
         return view('skripsi.create');
     }
 
    public function store(Request $request)
 {
+    $mahasiswa = auth()->user()->mahasiswa;
+
+    if (! $mahasiswa) {
+        return redirect()->route('dashboard')
+            ->with('error', 'Akun ini belum terhubung ke data mahasiswa. Hubungi admin untuk melengkapi data.');
+    }
+
     $request->validate([
         'judul' => 'required|string|max:255',
         'abstrak' => 'nullable|string',
@@ -33,7 +51,7 @@ class SkripsiController extends Controller
 
     $filePath = $request->file('file_skripsi')->store('skripsi', 'public');
 
-    $mahasiswaId = auth()->user()->mahasiswa->id;
+    $mahasiswaId = $mahasiswa->id;
 
     Skripsi::create([
         'mahasiswa_id' => $mahasiswaId,
@@ -51,14 +69,28 @@ class SkripsiController extends Controller
 
     public function edit($id)
     {
-        $skripsi = Skripsi::where('mahasiswa_id', Auth::id())->findOrFail($id);
+        $mahasiswa = auth()->user()->mahasiswa;
+
+        if (! $mahasiswa) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Akun ini belum terhubung ke data mahasiswa. Hubungi admin untuk melengkapi data.');
+        }
+
+        $skripsi = Skripsi::where('mahasiswa_id', $mahasiswa->id)->findOrFail($id);
 
         return view('skripsi.edit', compact('skripsi'));
     }
 
     public function update(Request $request, $id)
     {
-        $skripsi = Skripsi::where('mahasiswa_id', Auth::id())->findOrFail($id);
+        $mahasiswa = auth()->user()->mahasiswa;
+
+        if (! $mahasiswa) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Akun ini belum terhubung ke data mahasiswa. Hubungi admin untuk melengkapi data.');
+        }
+
+        $skripsi = Skripsi::where('mahasiswa_id', $mahasiswa->id)->findOrFail($id);
 
         if ($skripsi->status == 'verified') {
             return back()->with('error', 'Skripsi sudah diverifikasi, tidak dapat diubah.');
@@ -133,7 +165,7 @@ public function approve(Skripsi $skripsi)
 {
     $skripsi->update([
         'status' => 'verified',
-        'catatan_verifikasi' => null,
+        'catatan' => null,
     ]);
 
     return redirect()->route('koordinator.skripsi.index')
@@ -144,12 +176,12 @@ public function approve(Skripsi $skripsi)
 public function reject(Request $request, Skripsi $skripsi)
 {
     $request->validate([
-        'catatan_verifikasi' => 'required|string',
+        'catatan' => 'required|string',
     ]);
 
     $skripsi->update([
         'status' => 'rejected',
-        'catatan_verifikasi' => $request->catatan_verifikasi,
+        'catatan' => $request->catatan,
     ]);
 
     return redirect()->route('koordinator.skripsi.index')
@@ -180,6 +212,81 @@ public function perpustakaanShow(Skripsi $skripsi)
 
     return view('perpus.skripsi.show', compact('skripsi'));
 }
+
+    /**
+     * ADMIN: list semua skripsi pending untuk disetujui.
+     */
+    public function adminIndex()
+    {
+        $skripsis = Skripsi::with('mahasiswa.prodi')
+            ->where('status', 'pending')
+            ->latest()
+            ->paginate(12);
+
+        return view('admin.skripsi.index', compact('skripsis'));
+    }
+
+    /**
+     * ADMIN: detail skripsi.
+     */
+    public function adminShow(Skripsi $skripsi)
+    {
+        return view('admin.skripsi.show', compact('skripsi'));
+    }
+
+    /**
+     * ADMIN: setujui skripsi → otomatis menjadi verified dan tampil di menu skripsi/perpus.
+     */
+    public function adminApprove(Skripsi $skripsi)
+    {
+        $skripsi->update([
+            'status' => 'verified',
+            'catatan' => null,
+        ]);
+
+        return redirect()->route('admin.skripsi.index')->with('success', 'Skripsi disetujui dan dipublikasikan.');
+    }
+
+    /**
+     * ADMIN: tolak skripsi dengan catatan.
+     */
+    public function adminReject(Request $request, Skripsi $skripsi)
+    {
+        $request->validate([
+            'catatan' => 'required|string',
+        ]);
+
+        $skripsi->update([
+            'status' => 'rejected',
+            'catatan' => $request->catatan,
+        ]);
+
+        return redirect()->route('admin.skripsi.index')->with('success', 'Skripsi ditolak.');
+    }
+
+    /**
+     * Mahasiswa: cari referensi skripsi terverifikasi dengan kata kunci judul/nama.
+     */
+    public function referensi(Request $request)
+    {
+        $keyword = $request->input('keyword');
+
+        $skripsis = Skripsi::with('mahasiswa.prodi')
+            ->where('status', 'verified')
+            ->when($keyword, function ($q) use ($keyword) {
+                $q->where(function ($q2) use ($keyword) {
+                    $q2->where('judul', 'like', "%{$keyword}%")
+                        ->orWhereHas('mahasiswa', function ($q3) use ($keyword) {
+                            $q3->where('nama', 'like', "%{$keyword}%");
+                        });
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('skripsi.referensi', compact('skripsis', 'keyword'));
+    }
 
 
 }

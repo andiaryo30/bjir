@@ -2,7 +2,7 @@
     <h2 class="text-xl font-bold mb-4">Detail Skripsi</h2>
 
     <div class="bg-white shadow p-4 rounded">
-        <p><strong>Nama:</strong> {{ $skripsi->mahasiswa->name }}</p>
+        <p><strong>Nama:</strong> {{ $skripsi->mahasiswa->nama }}</p>
         <p><strong>Judul:</strong> {{ $skripsi->judul }}</p>
         <p><strong>Abstrak:</strong> {{ $skripsi->abstrak }}</p>
         <p class="mt-2">
@@ -23,7 +23,7 @@
             {{-- REJECT --}}
             <form method="POST" action="{{ route('koordinator.skripsi.reject', $skripsi->id) }}">
                 @csrf
-                <textarea name="catatan_verifikasi" class="border p-2 rounded w-64"
+                <textarea name="catatan" class="border p-2 rounded w-64"
                     placeholder="Alasan ditolak..." required></textarea>
 
                 <button class="bg-red-600 text-white px-4 py-2 rounded">

@@ -20,7 +20,110 @@
         @endif
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
-        <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
+        @if (Route::has('login'))
+            <div class="w-full flex items-center justify-end mb-6">
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                        Dashboard
+                    </a>
+                @else
+                    <div class="flex gap-3">
+                        <a href="{{ route('login') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 transition hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                            Log in
+                        </a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                                Register
+                            </a>
+                        @endif
+                    </div>
+                @endauth
+            </div>
+        @endif
+
+        <!-- Hero dengan branding -->
+<div class="max-w-5xl w-full bg-gradient-to-br from-[#F1FFF1] via-white to-[#F1F8FF] rounded-2xl shadow-[0_18px_45px_-25px_rgba(0,0,0,0.35)] overflow-hidden border border-[#e3e3e0]">
+    <div class="grid grid-cols-1 lg:grid-cols-3">
+                <div class="bg-white/80 backdrop-blur p-8 lg:p-10 flex flex-col items-center gap-4 border-b lg:border-b-0 lg:border-r border-[#e3e3e0]">
+                    <div class="w-28 h-28 rounded-full shadow-lg ring-4 ring-white bg-gradient-to-br from-[#22a455] to-[#0f8f44] flex items-center justify-center text-white font-bold text-xl">
+                        FEBI
+                    </div>
+            <div class="text-center space-y-1">
+                <p class="text-xs uppercase tracking-[0.2em] text-[#22a455] font-semibold">UNSUR</p>
+                <h1 class="text-xl font-bold text-[#0f172a]">Fakultas Ekonomi dan Bisnis Islam</h1>
+                <p class="text-sm text-gray-600">Universitas Suryakancana</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-[#e8fff0] text-[#1e9d4c] border border-[#c9f3d8]">Terakreditasi</span>
+                <span class="px-3 py-1 rounded-full bg-[#eef3ff] text-[#3651ff] border border-[#d8e0ff]">FEBI UNSUR</span>
+            </div>
+        </div>
+        <div class="lg:col-span-2 p-8 lg:p-10 space-y-5">
+            <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-3 text-sm text-gray-700">
+                    <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#e3e3e0] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#1e9d4c]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18s6-5.686 6-10A6 6 0 104 8c0 4.314 6 10 6 10zm0-8a2 2 0 110-4 2 2 0 010 4z" clip-rule="evenodd"/></svg>
+                        Jl. Pasir Gede Raya, Bojongherang, Cianjur, Jawa Barat, 43216
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#e3e3e0] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#1e9d4c]" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884l3.25-1.3a1 1 0 011.093.217l2.328 2.328a1 1 0 01-.036 1.45l-1.4 1.17a11.037 11.037 0 005.292 5.292l1.17-1.4a1 1 0 011.45-.036l2.328 2.328a1 1 0 01.217 1.093l-1.3 3.25a1 1 0 01-.93.63C7.613 20 0 12.387 0 3.933a1 1 0 01.63-.93z"/></svg>
+                        0263 888 888
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#e3e3e0] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#1e9d4c]" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884l3.25-1.3a1 1 0 011.093.217l2.328 2.328a1 1 0 01-.036 1.45l-1.4 1.17a11.037 11.037 0 005.292 5.292l1.17-1.4a1 1 0 011.45-.036l2.328 2.328a1 1 0 01.217 1.093l-1.3 3.25a1 1 0 01-.93.63C7.613 20 0 12.387 0 3.933a1 1 0 01.63-.93z"/></svg>
+                        Fax 0263 999 999
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    @if (Route::has('login'))
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#22a455] text-white text-sm font-semibold shadow hover:bg-[#1b8646] transition">
+                            Masuk Area FEBI
+                        </a>
+                    @endif
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#1e9d4c] text-sm font-semibold border border-[#22a455] hover:bg-[#e8fff0] transition">
+                            Daftar Akun
+                        </a>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Peta Lokasi -->
+<div class="max-w-5xl w-full mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-2xl shadow-[0_18px_45px_-25px_rgba(0,0,0,0.25)] border border-[#e3e3e0] p-6 space-y-3">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#1e9d4c] font-semibold">Lokasi Kampus</p>
+        <h2 class="text-xl font-bold text-[#0f172a]">FEBI Universitas Suryakancana</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">
+            Jl. Pasir Gede Raya, Bojongherang, Cianjur, Jawa Barat, 43216. Silakan kunjungi kampus kami untuk informasi penerimaan mahasiswa baru, layanan akademik, atau berkolaborasi dengan FEBI.
+        </p>
+        <div class="flex flex-wrap gap-2 text-sm text-gray-700">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#e8fff0] text-[#1e9d4c] border border-[#c9f3d8]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18s6-5.686 6-10A6 6 0 104 8c0 4.314 6 10 6 10zm0-8a2 2 0 110-4 2 2 0 010 4z" clip-rule="evenodd"/></svg>
+                Cianjur, Jawa Barat
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#eef3ff] text-[#3651ff] border border-[#d8e0ff]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M12.293 3.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-.707.293H5.5a1 1 0 01-1-1v-3.5a1 1 0 01.293-.707l7.5-7.5z"/><path d="M5 13.5V15h1.5l7-7-1.5-1.5-7 7z"/></svg>
+                Navigasi Google Maps
+            </span>
+        </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden shadow-[0_18px_45px_-25px_rgba(0,0,0,0.25)] border border-[#e3e3e0]">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.816741384468!2d107.14328767513821!3d-6.287289761497175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68483f1f01f9bd%3A0x140f64f909cf5c06!2sUniversitas%20Suryakancana!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+            width="100%"
+            height="320"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+    </div>
+</div>
+
+<header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
             @if (Route::has('login'))
                 <nav class="flex items-center justify-end gap-4">
                     @auth

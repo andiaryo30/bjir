@@ -1,6 +1,6 @@
 <x-app-layout>
 
-    <h2 class="text-xl font-bold mb-4">Daftar Skripsi Terverifikasi</h2>
+    <h2 class="text-xl font-bold mb-4">Penyimpanan Skripsi Terverifikasi</h2>
 
     <form method="GET" class="mb-4">
         <input type="text" name="keyword" placeholder="Cari nama mahasiswa..."

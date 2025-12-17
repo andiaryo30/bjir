@@ -1,5 +1,5 @@
 <x-app-layout>
-    <h2 class="text-xl font-bold mb-4">Detail Skripsi</h2>
+    <h2 class="text-xl font-bold mb-4">Detail Penyimpanan Skripsi</h2>
 
     <div class="bg-white p-4 shadow rounded">
         <p><strong>Nama Mahasiswa:</strong> {{ $skripsi->mahasiswa->nama }}</p>
